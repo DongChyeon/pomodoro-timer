@@ -1,12 +1,12 @@
-package app.fliptimer.domain
+package io.github.dongchyeon.dialtimer.domain
 
-import app.fliptimer.domain.DialMath.accumulate
-import app.fliptimer.domain.DialMath.angleToMinutes
-import app.fliptimer.domain.DialMath.detentIndex
-import app.fliptimer.domain.DialMath.minutesToAngle
-import app.fliptimer.domain.DialMath.pointerToAngle
-import app.fliptimer.domain.DialMath.snapToDetent
-import app.fliptimer.domain.DialMath.unwrapDelta
+import io.github.dongchyeon.dialtimer.domain.DialMath.accumulate
+import io.github.dongchyeon.dialtimer.domain.DialMath.angleToMinutes
+import io.github.dongchyeon.dialtimer.domain.DialMath.detentIndex
+import io.github.dongchyeon.dialtimer.domain.DialMath.minutesToAngle
+import io.github.dongchyeon.dialtimer.domain.DialMath.pointerToAngle
+import io.github.dongchyeon.dialtimer.domain.DialMath.snapToDetent
+import io.github.dongchyeon.dialtimer.domain.DialMath.unwrapDelta
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

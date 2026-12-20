@@ -1,4 +1,4 @@
-package app.fliptimer.layout
+package io.github.dongchyeon.dialtimer.layout
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

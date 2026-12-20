@@ -1,4 +1,4 @@
-package app.fliptimer.dial
+package io.github.dongchyeon.dialtimer.dial
 
 /** Tunable "feel" parameters (defaults carried over from the web prototype). */
 data class FeelParams(

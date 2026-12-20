@@ -1,4 +1,4 @@
-rootProject.name = "FlipTimer"
+rootProject.name = "DialTimer"
 
 pluginManagement {
     repositories {

@@ -1,8 +1,8 @@
-package app.fliptimer.dial
+package io.github.dongchyeon.dialtimer.dial
 
-import app.fliptimer.domain.DialMath
-import app.fliptimer.domain.Session
-import app.fliptimer.domain.SessionKind
+import io.github.dongchyeon.dialtimer.domain.DialMath
+import io.github.dongchyeon.dialtimer.domain.Session
+import io.github.dongchyeon.dialtimer.domain.SessionKind
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos

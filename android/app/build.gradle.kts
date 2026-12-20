@@ -4,10 +4,10 @@ plugins {
 }
 
 android {
-    namespace = "app.fliptimer"
+    namespace = "io.github.dongchyeon.dialtimer"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
     defaultConfig {
-        applicationId = "app.fliptimer"
+        applicationId = "io.github.dongchyeon.dialtimer"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1

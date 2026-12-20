@@ -1,10 +1,10 @@
-package app.fliptimer
+package io.github.dongchyeon.dialtimer
 
-import app.fliptimer.dial.FeelParams
-import app.fliptimer.settings.HapticSettings
-import app.fliptimer.settings.HapticType
-import app.fliptimer.settings.Settings
-import app.fliptimer.settings.snappedToPresets
+import io.github.dongchyeon.dialtimer.dial.FeelParams
+import io.github.dongchyeon.dialtimer.settings.HapticSettings
+import io.github.dongchyeon.dialtimer.settings.HapticType
+import io.github.dongchyeon.dialtimer.settings.Settings
+import io.github.dongchyeon.dialtimer.settings.snappedToPresets
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

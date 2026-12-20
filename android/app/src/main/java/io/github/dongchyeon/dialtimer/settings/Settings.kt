@@ -1,7 +1,7 @@
-package app.fliptimer.settings
+package io.github.dongchyeon.dialtimer.settings
 
 import android.content.Context
-import app.fliptimer.dial.FeelParams
+import io.github.dongchyeon.dialtimer.dial.FeelParams
 
 enum class HapticType(val label: String) { CLICK("CLICK"), TICK("TICK"), LOW_TICK("LOW TICK"), OFF("끄기") }
 

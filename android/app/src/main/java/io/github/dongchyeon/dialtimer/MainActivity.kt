@@ -1,4 +1,4 @@
-package app.fliptimer
+package io.github.dongchyeon.dialtimer
 
 import android.os.Bundle
 import android.util.Log
@@ -31,18 +31,18 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import app.fliptimer.dial.DialController
-import app.fliptimer.dial.DialEvents
-import app.fliptimer.dial.DialState
-import app.fliptimer.layout.Box
-import app.fliptimer.layout.PlacementMath
-import app.fliptimer.platform.AndroidHaptics
-import app.fliptimer.platform.ChoreographerTicker
-import app.fliptimer.settings.SettingsButton
-import app.fliptimer.settings.SettingsScreen
-import app.fliptimer.settings.SharedPrefsSettingsStore
-import app.fliptimer.settings.snappedToPresets
-import app.fliptimer.ui.VisualTimer
+import io.github.dongchyeon.dialtimer.dial.DialController
+import io.github.dongchyeon.dialtimer.dial.DialEvents
+import io.github.dongchyeon.dialtimer.dial.DialState
+import io.github.dongchyeon.dialtimer.layout.Box
+import io.github.dongchyeon.dialtimer.layout.PlacementMath
+import io.github.dongchyeon.dialtimer.platform.AndroidHaptics
+import io.github.dongchyeon.dialtimer.platform.ChoreographerTicker
+import io.github.dongchyeon.dialtimer.settings.SettingsButton
+import io.github.dongchyeon.dialtimer.settings.SettingsScreen
+import io.github.dongchyeon.dialtimer.settings.SharedPrefsSettingsStore
+import io.github.dongchyeon.dialtimer.settings.snappedToPresets
+import io.github.dongchyeon.dialtimer.ui.VisualTimer
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -72,7 +72,7 @@ private fun TimerScreen() {
     val store = remember { SharedPrefsSettingsStore(context) }
     var settings by remember { mutableStateOf(store.load().snappedToPresets().also(store::save)) }
     var settingsOpen by remember { mutableStateOf(false) }
-    val haptics = remember { AndroidHaptics(context).also { Log.i("FlipTimer", "haptics supported: ${it.supported}") } }
+    val haptics = remember { AndroidHaptics(context).also { Log.i("DialTimer", "haptics supported: ${it.supported}") } }
     val controller = remember {
         DialController(
             sink = { angle.floatValue = it },
@@ -105,7 +105,7 @@ private fun TimerScreen() {
             ?: (minOf(w, h) * 0.07f)
         val placement = remember(w, h, cutouts, cornerR) {
             PlacementMath.hCenter(w, h, cornerR, cutouts).also {
-                Log.i("FlipTimer", "screen ${w}x$h corner=$cornerR cutouts=$cutouts -> $it")
+                Log.i("DialTimer", "screen ${w}x$h corner=$cornerR cutouts=$cutouts -> $it")
             }
         }
         VisualTimer(

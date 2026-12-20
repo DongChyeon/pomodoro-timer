@@ -1,4 +1,4 @@
-package app.fliptimer.layout
+package io.github.dongchyeon.dialtimer.layout
 
 import kotlin.math.floor
 import kotlin.math.hypot
