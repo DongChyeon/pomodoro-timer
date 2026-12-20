@@ -25,6 +25,6 @@ class SettingsPresetsTest {
     }
 
     @Test fun defaultsAreAlreadyPresets() {
-        assertEquals(Settings(feel = Settings().feel.copy(), haptic = HapticSettings(HapticType.CLICK, 0.8f)), Settings().snappedToPresets())
+        assertEquals(Settings(feel = Settings().feel.copy(), haptic = HapticSettings(HapticType.TICK, 0.8f)), Settings().snappedToPresets())
     }
 }

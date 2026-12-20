@@ -6,7 +6,8 @@ import app.fliptimer.dial.FeelParams
 enum class HapticType(val label: String) { CLICK("CLICK"), TICK("TICK"), LOW_TICK("LOW TICK"), OFF("끄기") }
 
 /** Detent haptic choice: primitive type + intensity (0..1). */
-data class HapticSettings(val type: HapticType = HapticType.CLICK, val scale: Float = 0.8f)
+/** Defaults chosen on the Z Flip7 (2026-12-20): TICK at 80%. */
+data class HapticSettings(val type: HapticType = HapticType.TICK, val scale: Float = 0.8f)
 
 data class Settings(val feel: FeelParams = FeelParams(), val haptic: HapticSettings = HapticSettings())
 

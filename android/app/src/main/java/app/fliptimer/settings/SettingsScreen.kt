@@ -112,7 +112,7 @@ fun SettingsScreen(
                     subtitle = "1분 눈금을 지날 때마다 손끝에 진동이 와요",
                     checked = hapticOn,
                     onCheckedChange = { on ->
-                        setHaptic(h.copy(type = if (on) HapticType.CLICK else HapticType.OFF))
+                        setHaptic(h.copy(type = if (on) HapticSettings().type else HapticType.OFF))
                     },
                 )
                 if (hapticOn) {
