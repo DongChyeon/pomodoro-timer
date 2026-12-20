@@ -51,6 +51,11 @@ class AndroidHaptics(context: Context) : DialHaptics {
         }
     }
 
+    /** Play one detent with [s] (used to preview a choice in settings before it is applied). */
+    fun preview(s: HapticSettings) {
+        buildDetent(s)?.let(vibrator::vibrate)
+    }
+
     override fun detent() {
         detentEffect?.let(vibrator::vibrate)
     }

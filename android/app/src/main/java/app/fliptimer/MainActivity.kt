@@ -39,7 +39,7 @@ import app.fliptimer.layout.PlacementMath
 import app.fliptimer.platform.AndroidHaptics
 import app.fliptimer.platform.ChoreographerTicker
 import app.fliptimer.settings.SettingsButton
-import app.fliptimer.settings.SettingsSheet
+import app.fliptimer.settings.SettingsScreen
 import app.fliptimer.settings.SharedPrefsSettingsStore
 import app.fliptimer.ui.VisualTimer
 import kotlin.math.hypot
@@ -157,15 +157,15 @@ private fun TimerScreen() {
         }
         if (settingsOpen) {
             BackHandler { settingsOpen = false }
-            SettingsSheet(
+            SettingsScreen(
                 settings = settings,
                 supportedHaptics = haptics.supported,
                 onChange = {
                     settings = it
                     store.save(it)
                 },
-                onTestHaptic = { haptics.detent() },
-                onDismiss = { settingsOpen = false },
+                onPreviewHaptic = { haptics.preview(it) },
+                onBack = { settingsOpen = false },
             )
         }
     }
