@@ -1,0 +1,80 @@
+:root {
+  --cover-bg: radial-gradient(120% 90% at 50% 40%, #1f1715 0%, #0d0a09 60%, #050404 100%);
+  --page-bg: #15110f;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--page-bg);
+  /* no pull-to-refresh / scroll chaining on the cover screen */
+  overscroll-behavior: none;
+}
+
+body {
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  height: 100dvh;
+}
+
+.app--preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: radial-gradient(80% 80% at 40% 40%, #2a2220 0%, #121010 70%);
+}
+.app--with-panel {
+  grid-template-columns: 1fr minmax(280px, 340px);
+}
+.app-stage {
+  min-width: 0;
+  min-height: 0;
+  height: 100dvh;
+}
+.app-panel {
+  height: 100dvh;
+  border-left: 1px solid rgb(255 255 255 / 0.08);
+}
+
+@media (max-width: 719px) {
+  .app--with-panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60dvh 40dvh;
+  }
+  .app-stage,
+  .app-panel {
+    height: auto;
+  }
+}
+
+.app--device {
+  position: relative;
+}
+
+.sheet-toggle {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  right: 8px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 340px);
+  z-index: 2;
+  box-shadow: -10px 0 30px rgb(0 0 0 / 0.5);
+}

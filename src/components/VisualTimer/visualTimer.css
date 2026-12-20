@@ -1,0 +1,79 @@
+.vtimer {
+  position: relative;
+  flex: none;
+}
+
+.vtimer-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.vtimer-static {
+  pointer-events: none;
+}
+
+/* Knob: 19 / 200 of the footprint radius-box, centered. */
+.vtimer-knob,
+.vtimer-knob-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vtimer-knob {
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+.vtimer-knob-shadow {
+  left: 39%;
+  top: 40.5%;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.12) 70%, rgb(0 0 0 / 0) 100%);
+}
+
+.vtimer-footprint-warn {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 3px dashed #ff2d55;
+  pointer-events: none;
+}
+
+.face-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Indicator lamp: off when idle, green while running, amber while winding, blinking red when done. */
+.face-led-lamp {
+  transition: fill 0.25s;
+}
+[data-dial-state='running'] .face-led-lamp {
+  fill: #3fcf63;
+}
+[data-dial-state='dragging'] .face-led-lamp,
+[data-dial-state='inertia'] .face-led-lamp {
+  fill: #f2b233;
+}
+[data-dial-state='done'] .face-led-lamp {
+  fill: #ee2a2a;
+  animation: led-blink 0.9s steps(2, jump-none) infinite;
+}
+@keyframes led-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
