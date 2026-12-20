@@ -5,11 +5,13 @@ import android.util.Log
 import android.view.RoundedCorner
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
@@ -17,12 +19,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -33,8 +38,12 @@ import app.fliptimer.layout.Box
 import app.fliptimer.layout.PlacementMath
 import app.fliptimer.platform.AndroidHaptics
 import app.fliptimer.platform.ChoreographerTicker
+import app.fliptimer.settings.SettingsButton
+import app.fliptimer.settings.SettingsSheet
+import app.fliptimer.settings.SharedPrefsSettingsStore
 import app.fliptimer.ui.VisualTimer
 import kotlin.math.hypot
+import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,7 +68,10 @@ private fun TimerScreen() {
     val angle = remember { mutableFloatStateOf(0f) }
     val dialState = remember { mutableStateOf(DialState.IDLE) }
     val state by dialState
-    val haptics = remember { AndroidHaptics(context).also { Log.i("FlipTimer", "haptics: ${it.description}") } }
+    val store = remember { SharedPrefsSettingsStore(context) }
+    var settings by remember { mutableStateOf(store.load()) }
+    var settingsOpen by remember { mutableStateOf(false) }
+    val haptics = remember { AndroidHaptics(context).also { Log.i("FlipTimer", "haptics supported: ${it.supported}") } }
     val controller = remember {
         DialController(
             sink = { angle.floatValue = it },
@@ -73,6 +85,11 @@ private fun TimerScreen() {
         )
     }
     DisposableEffect(Unit) { onDispose { controller.dispose() } }
+    // Apply (and persist) feel settings whenever they change.
+    SideEffect {
+        controller.params = settings.feel
+        haptics.settings = settings.haptic
+    }
     // Keep the cover screen awake while a session runs.
     SideEffect { view.keepScreenOn = state == DialState.RUNNING }
 
@@ -122,5 +139,34 @@ private fun TimerScreen() {
                 }
             },
         )
+
+        // Settings gear at the bottom-left of the face plate (cameras are bottom-right on the Flip7).
+        val btn = 44.dp
+        val btnPx = with(density) { btn.toPx() }
+        val inset = minOf(w, h) * 0.035f + minOf(w, h) * 0.03f
+        val bx = inset
+        val by = h - inset - btnPx
+        val clearOfDial = hypot(bx + btnPx / 2 - placement.cx, by + btnPx / 2 - placement.cy) > placement.r + btnPx / 2
+        val clearOfCutout = cutouts.none { PlacementMath.sdBox(bx + btnPx / 2, by + btnPx / 2, it) < btnPx / 2 }
+        if (clearOfDial && clearOfCutout) {
+            SettingsButton(
+                size = btn,
+                onClick = { settingsOpen = true },
+                modifier = Modifier.offset { IntOffset(bx.roundToInt(), by.roundToInt()) },
+            )
+        }
+        if (settingsOpen) {
+            BackHandler { settingsOpen = false }
+            SettingsSheet(
+                settings = settings,
+                supportedHaptics = haptics.supported,
+                onChange = {
+                    settings = it
+                    store.save(it)
+                },
+                onTestHaptic = { haptics.detent() },
+                onDismiss = { settingsOpen = false },
+            )
+        }
     }
 }

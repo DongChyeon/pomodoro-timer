@@ -7,37 +7,54 @@ import android.os.VibratorManager
 import android.view.Choreographer
 import app.fliptimer.dial.DialHaptics
 import app.fliptimer.dial.Ticker
+import app.fliptimer.settings.HapticSettings
+import app.fliptimer.settings.HapticType
 
 /**
- * Detent "tick" as crisp as the hardware allows:
- *  1. haptic primitive CLICK/TICK (short, sharp waveform tuned by the OEM) when supported,
- *  2. predefined EFFECT_TICK otherwise.
+ * Detent "tick" as crisp as the hardware allows: a haptic primitive (short OEM-tuned waveform) at the
+ * chosen intensity, falling back to the predefined EFFECT_TICK when the primitive is unsupported.
  * Unlike the web `navigator.vibrate(ms)`, these are designed for UI ticks rather than buzzes.
  */
 class AndroidHaptics(context: Context) : DialHaptics {
     private val vibrator: Vibrator =
         context.getSystemService(VibratorManager::class.java).defaultVibrator
 
-    private val primitive: Int? = listOf(
-        VibrationEffect.Composition.PRIMITIVE_CLICK,
-        VibrationEffect.Composition.PRIMITIVE_TICK,
-    ).firstOrNull { vibrator.areAllPrimitivesSupported(it) }
+    /** Types the hardware can actually play as primitives (OFF is always available). */
+    val supported: List<HapticType> =
+        HapticType.entries.filter { it == HapticType.OFF || primitiveOf(it)?.let(vibrator::areAllPrimitivesSupported) == true }
 
-    private val detentEffect: VibrationEffect = primitive
-        ?.let { VibrationEffect.startComposition().addPrimitive(it, 0.7f).compose() }
-        ?: VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK)
+    var settings: HapticSettings = HapticSettings()
+        set(value) {
+            field = value
+            detentEffect = buildDetent(value)
+        }
+
+    private var detentEffect: VibrationEffect? = buildDetent(settings)
 
     private val doneEffect: VibrationEffect =
         VibrationEffect.createWaveform(longArrayOf(0, 200, 100, 200, 100, 400), -1)
 
-    /** Which path was picked — shown in logs for on-device diagnosis. */
-    val description: String = when (primitive) {
-        VibrationEffect.Composition.PRIMITIVE_CLICK -> "primitive CLICK"
-        VibrationEffect.Composition.PRIMITIVE_TICK -> "primitive TICK"
-        else -> "predefined EFFECT_TICK"
+    private fun primitiveOf(type: HapticType): Int? = when (type) {
+        HapticType.CLICK -> VibrationEffect.Composition.PRIMITIVE_CLICK
+        HapticType.TICK -> VibrationEffect.Composition.PRIMITIVE_TICK
+        HapticType.LOW_TICK -> VibrationEffect.Composition.PRIMITIVE_LOW_TICK
+        HapticType.OFF -> null
     }
 
-    override fun detent() = vibrator.vibrate(detentEffect)
+    private fun buildDetent(s: HapticSettings): VibrationEffect? {
+        if (s.type == HapticType.OFF) return null
+        val primitive = primitiveOf(s.type)
+        return if (primitive != null && vibrator.areAllPrimitivesSupported(primitive)) {
+            VibrationEffect.startComposition().addPrimitive(primitive, s.scale.coerceIn(0.05f, 1f)).compose()
+        } else {
+            VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK)
+        }
+    }
+
+    override fun detent() {
+        detentEffect?.let(vibrator::vibrate)
+    }
+
     override fun done() = vibrator.vibrate(doneEffect)
 }
 
