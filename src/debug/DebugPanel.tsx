@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { DialController, DialState } from '../dial/DialController';
 import { DEFAULT_FEEL, FEEL_RANGES, type FeelParams } from '../dial/feelParams';
+import { webHaptics } from '../platform/haptics';
 import { remaining } from '../domain/session';
 import { DEVICE_IDS, PROFILES, type DeviceId } from '../devices/profiles';
 import { LAYOUT_LABELS, LAYOUT_MODES, type LayoutMode } from '../layout/dialPlacement';
@@ -93,6 +94,9 @@ export function DebugPanel(props: DebugPanelProps) {
         <div className="row buttons">
           <button type="button" onClick={() => setFeel(DEFAULT_FEEL)}>
             기본값
+          </button>
+          <button type="button" onClick={() => webHaptics.tick(feel.hapticMs)}>
+            진동 테스트
           </button>
           <button type="button" onClick={copy}>
             JSON 복사

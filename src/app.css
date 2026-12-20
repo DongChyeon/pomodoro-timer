@@ -58,7 +58,8 @@ body {
 
 .sheet-toggle {
   position: absolute;
-  top: max(8px, env(safe-area-inset-top));
+  /* bottom-right: free on both Flips (cameras are bottom-left, indicator lamp is top-right) */
+  bottom: max(8px, env(safe-area-inset-bottom));
   right: 8px;
   z-index: 3;
   width: 36px;
@@ -77,4 +78,19 @@ body {
   width: min(100%, 340px);
   z-index: 2;
   box-shadow: -10px 0 30px rgb(0 0 0 / 0.5);
+}
+
+.fullscreen-btn {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  left: 8px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 0.15);
+  background: rgb(255 255 255 / 0.85);
+  color: #222;
+  font-size: 18px;
+  line-height: 1;
 }

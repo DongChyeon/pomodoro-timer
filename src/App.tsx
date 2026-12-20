@@ -11,6 +11,7 @@ import { parseLayoutMode, type LayoutMode } from './layout/dialPlacement';
 import { DevicePreview } from './preview/DevicePreview';
 import { useSessionState } from './ui/useSessionState';
 import { useUrlParam } from './ui/urlParams';
+import { FullscreenButton } from './ui/FullscreenButton';
 import './app.css';
 
 /** Wide viewports (desktop) get the device-frame preview by default; the real cover screen does not. */
@@ -81,6 +82,7 @@ export default function App() {
       ) : (
         <div className="app app--device" data-dial-state={dial.state}>
           {cover}
+          <FullscreenButton />
           {debug && (
             <>
               <button
