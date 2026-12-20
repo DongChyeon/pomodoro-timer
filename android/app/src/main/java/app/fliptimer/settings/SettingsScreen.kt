@@ -68,24 +68,6 @@ fun SettingsButton(size: Dp, onClick: () -> Unit, modifier: Modifier = Modifier)
     }
 }
 
-/** A user-facing choice that maps to concrete parameter values. */
-private class Choice<T>(val label: String, val value: T)
-
-/** Pick the choice closest to the stored value, so custom/old values still highlight something. */
-private fun <T> nearest(choices: List<Choice<T>>, distance: (T) -> Float): Int =
-    choices.indices.minBy { distance(choices[it].value) }
-
-private val HapticFeel = listOf(
-    Choice("딸깍", HapticType.CLICK),
-    Choice("톡", HapticType.TICK),
-    Choice("툭", HapticType.LOW_TICK),
-)
-private val HapticStrength = listOf(Choice("약하게", 0.35f), Choice("보통", 0.7f), Choice("강하게", 1f))
-private val DetentFeel = listOf(Choice("부드럽게", 0.2f), Choice("보통", 0.55f), Choice("딱딱하게", 0.9f))
-private val Bounce = listOf(Choice("없음", 0f to 0f), Choice("살짝", 1.2f to 90f), Choice("크게", 2.6f to 150f))
-private val Spin = listOf(Choice("짧게", 0.009f), Choice("보통", 0.0045f), Choice("길게", 0.002f))
-private val WindSpeed = listOf(Choice("느리게", 0.75f), Choice("손가락과 같이", 1f), Choice("빠르게", 1.3f))
-
 /**
  * Full-screen settings page in the style of a system settings app: grouped cards, plain-language
  * titles with one-line explanations, and segmented choices instead of raw numeric sliders.
@@ -135,7 +117,7 @@ fun SettingsScreen(
                 )
                 if (hapticOn) {
                     Divider()
-                    val feels = HapticFeel.filter { it.value in supportedHaptics }
+                    val feels = Presets.hapticFeel.filter { it.value in supportedHaptics }
                     ChoiceRow(
                         title = "진동 느낌",
                         subtitle = "딸깍: 또렷하게  ·  톡: 가볍게  ·  툭: 묵직하게",
@@ -147,9 +129,9 @@ fun SettingsScreen(
                     ChoiceRow(
                         title = "진동 세기",
                         subtitle = "고르면 바로 한 번 울려요",
-                        choices = HapticStrength,
-                        selected = nearest(HapticStrength) { abs(it - h.scale) },
-                        onSelect = { setHaptic(h.copy(scale = HapticStrength[it].value)) },
+                        choices = Presets.hapticStrength,
+                        selected = Presets.nearest(Presets.hapticStrength) { abs(it - h.scale) },
+                        onSelect = { setHaptic(h.copy(scale = Presets.hapticStrength[it].value)) },
                     )
                 }
             }
@@ -160,18 +142,18 @@ fun SettingsScreen(
                 ChoiceRow(
                     title = "눈금 걸림",
                     subtitle = "돌릴 때 1분 눈금에 다이얼이 걸리는 정도",
-                    choices = DetentFeel,
-                    selected = nearest(DetentFeel) { abs(it - f.detentStrength) },
-                    onSelect = { onChange(settings.copy(feel = f.copy(detentStrength = DetentFeel[it].value))) },
+                    choices = Presets.detent,
+                    selected = Presets.nearest(Presets.detent) { abs(it - f.detentStrength) },
+                    onSelect = { onChange(settings.copy(feel = f.copy(detentStrength = Presets.detent[it].value))) },
                 )
                 Divider()
                 ChoiceRow(
                     title = "눈금 튕김",
                     subtitle = "눈금을 넘을 때 다이얼이 살짝 튕기는 움직임",
-                    choices = Bounce,
-                    selected = nearest(Bounce) { abs(it.first - f.overshootDeg) },
+                    choices = Presets.bounce,
+                    selected = Presets.nearest(Presets.bounce) { abs(it.first - f.overshootDeg) },
                     onSelect = {
-                        val (deg, ms) = Bounce[it].value
+                        val (deg, ms) = Presets.bounce[it].value
                         onChange(settings.copy(feel = f.copy(overshootDeg = deg, overshootMs = ms)))
                     },
                 )
@@ -179,17 +161,17 @@ fun SettingsScreen(
                 ChoiceRow(
                     title = "튕긴 뒤 회전",
                     subtitle = "세게 튕기고 손을 떼면 관성으로 더 돌아가는 정도",
-                    choices = Spin,
-                    selected = nearest(Spin) { abs(it - f.inertiaFriction) },
-                    onSelect = { onChange(settings.copy(feel = f.copy(inertiaFriction = Spin[it].value))) },
+                    choices = Presets.spin,
+                    selected = Presets.nearest(Presets.spin) { abs(it - f.inertiaFriction) },
+                    onSelect = { onChange(settings.copy(feel = f.copy(inertiaFriction = Presets.spin[it].value))) },
                 )
                 Divider()
                 ChoiceRow(
                     title = "감는 속도",
                     subtitle = "손가락을 움직인 만큼 다이얼이 도는 비율",
-                    choices = WindSpeed,
-                    selected = nearest(WindSpeed) { abs(it - f.dragRatio) },
-                    onSelect = { onChange(settings.copy(feel = f.copy(dragRatio = WindSpeed[it].value))) },
+                    choices = Presets.windSpeed,
+                    selected = Presets.nearest(Presets.windSpeed) { abs(it - f.dragRatio) },
+                    onSelect = { onChange(settings.copy(feel = f.copy(dragRatio = Presets.windSpeed[it].value))) },
                 )
             }
 

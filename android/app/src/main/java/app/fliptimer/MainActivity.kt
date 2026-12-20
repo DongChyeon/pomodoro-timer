@@ -41,6 +41,7 @@ import app.fliptimer.platform.ChoreographerTicker
 import app.fliptimer.settings.SettingsButton
 import app.fliptimer.settings.SettingsScreen
 import app.fliptimer.settings.SharedPrefsSettingsStore
+import app.fliptimer.settings.snappedToPresets
 import app.fliptimer.ui.VisualTimer
 import kotlin.math.hypot
 import kotlin.math.roundToInt
@@ -69,7 +70,7 @@ private fun TimerScreen() {
     val dialState = remember { mutableStateOf(DialState.IDLE) }
     val state by dialState
     val store = remember { SharedPrefsSettingsStore(context) }
-    var settings by remember { mutableStateOf(store.load()) }
+    var settings by remember { mutableStateOf(store.load().snappedToPresets().also(store::save)) }
     var settingsOpen by remember { mutableStateOf(false) }
     val haptics = remember { AndroidHaptics(context).also { Log.i("FlipTimer", "haptics supported: ${it.supported}") } }
     val controller = remember {
