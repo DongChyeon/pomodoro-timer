@@ -1,0 +1,61 @@
+.cover-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cover-bg);
+}
+
+.cover-root--light {
+  background: linear-gradient(165deg, #fbfbfa 0%, #f1f0ee 55%, #e6e5e2 100%);
+}
+
+.cover-content {
+  position: absolute;
+}
+
+.cover-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 120 80 / 0.1), rgb(255 120 80 / 0) 100%);
+  pointer-events: none;
+}
+
+.dial-hit {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+/* Gesture suppression on the dial surface only (debug panel stays scrollable). */
+.dial-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+.dial-surface:active {
+  cursor: grabbing;
+}
+
+.status-slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.status-slot--debug {
+  outline: 2px dashed rgb(120 200 255 / 0.7);
+  outline-offset: -2px;
+}
+
+.safe-zone-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

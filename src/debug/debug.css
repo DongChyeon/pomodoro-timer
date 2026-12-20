@@ -1,0 +1,81 @@
+.debug-panel {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 14px 16px 24px;
+  color: #eee4dc;
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: rgb(24 20 19 / 0.96);
+}
+
+.debug-panel h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.debug-panel fieldset {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 10px;
+  margin: 0 0 12px;
+  padding: 8px 10px 10px;
+}
+
+.debug-panel legend {
+  padding: 0 4px;
+  color: #ffb39b;
+  font-weight: 600;
+}
+
+.debug-panel .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.debug-panel .slider {
+  display: block;
+  margin: 6px 0;
+}
+.debug-panel .slider span {
+  display: flex;
+  justify-content: space-between;
+}
+.debug-panel .slider input {
+  width: 100%;
+}
+
+.debug-panel select,
+.debug-panel button,
+.debug-panel textarea {
+  font: inherit;
+  color: inherit;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.debug-panel select {
+  width: 100%;
+  margin-bottom: 4px;
+}
+.debug-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+}
+.debug-panel .ok {
+  color: #9be29b;
+}
+
+.debug-panel .diag {
+  margin: 0;
+  font: 11px/1.5 ui-monospace, Menlo, monospace;
+  white-space: pre;
+  overflow-x: auto;
+}
