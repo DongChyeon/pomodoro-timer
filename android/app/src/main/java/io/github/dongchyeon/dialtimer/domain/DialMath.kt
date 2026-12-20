@@ -1,4 +1,4 @@
-package app.fliptimer.domain
+package io.github.dongchyeon.dialtimer.domain
 
 import kotlin.math.atan2
 import kotlin.math.roundToInt

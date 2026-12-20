@@ -1,6 +1,6 @@
-# Flip Timer — Z Flip 커버 화면용 비주얼 뽀모도로 타이머
+# 다이얼 타이머 (Dial Timer)
 
-Galaxy Z Flip을 접은 상태에서 커버 화면 전체를 실물 타이머처럼 쓰는 비주얼 타이머입니다. 빨간 원판이 남은 시간을 보여주고, 톱니 노브를 돌리듯 다이얼을 감으면 1분 눈금마다 햅틱이 옵니다.
+다이얼을 감아 쓰는 실물감 있는 비주얼 뽀모도로 타이머입니다. 특히 Galaxy Z Flip을 접은 상태의 커버 화면에 최적화되어, 커버 화면 전체를 실물 타이머처럼 쓸 수 있습니다(Flip 전용 앱은 아닙니다). 빨간 원판이 남은 시간을 보여주고, 톱니 노브를 돌리듯 다이얼을 감으면 1분 눈금마다 햅틱이 옵니다.
 
 | 대기 | 실행 중 | 설정 |
 |---|---|---|
@@ -15,7 +15,7 @@ Galaxy Z Flip을 접은 상태에서 커버 화면 전체를 실물 타이머처
 | `docs/` | 기기 접속 가이드, 컨셉 결정 기록, 스크린샷, 초기 스펙·계획(`docs/planning/`) |
 | `CLAUDE.md` | Claude Code 세션용 프로젝트 정보 (실측 기기 정보, 결정 사항, 작업 규칙) |
 
-Android 코드 구성 (`android/app/src/main/java/app/fliptimer/`):
+Android 코드 구성 (`android/app/src/main/java/io/github/dongchyeon/dialtimer/`):
 
 - `domain/` — 순수 로직: 다이얼 각도 계산(`DialMath`), 세션(`Session`)
 - `dial/` — `DialController`: 감기·관성·하드스톱·디텐트 상태 머신 (다이얼 각도의 유일한 writer)
@@ -53,7 +53,7 @@ adb devices                                   # 기기 확인
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 # 커버 화면(디스플레이 1)에 띄우기 — 폰을 접은 상태에서
-adb shell am start -S --display 1 -n app.fliptimer/.MainActivity
+adb shell am start -S --display 1 -n io.github.dongchyeon.dialtimer/.MainActivity
 ```
 
 커버 화면에서 아이콘으로 바로 열려면 굿락 MultiStar에서 커버 화면 앱으로 허용해야 합니다 (이슈 #5).
@@ -66,10 +66,10 @@ adb shell dumpsys SurfaceFlinger --display-id
 adb exec-out screencap -p -d <커버 화면 display id> > cover.png
 
 # 앱 로그: 화면 크기, 컷아웃, 다이얼 배치, 지원 햅틱
-adb logcat -s FlipTimer
+adb logcat -s DialTimer
 
 # 진동이 실제로 재생됐는지 (종류·세기)
-adb shell dumpsys vibrator_manager | grep app.fliptimer
+adb shell dumpsys vibrator_manager | grep io.github.dongchyeon.dialtimer
 ```
 
 ## 웹 프로토타입

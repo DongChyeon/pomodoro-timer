@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.FlipTimer" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.DialTimer" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">#F1F0EE</item>
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>

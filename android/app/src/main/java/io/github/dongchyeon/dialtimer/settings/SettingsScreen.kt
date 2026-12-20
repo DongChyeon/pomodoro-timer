@@ -1,4 +1,4 @@
-package app.fliptimer.settings
+package io.github.dongchyeon.dialtimer.settings
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background

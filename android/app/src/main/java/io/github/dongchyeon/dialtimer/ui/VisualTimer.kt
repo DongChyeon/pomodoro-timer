@@ -1,4 +1,4 @@
-package app.fliptimer.ui
+package io.github.dongchyeon.dialtimer.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -23,8 +23,8 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
-import app.fliptimer.dial.DialState
-import app.fliptimer.layout.Placement
+import io.github.dongchyeon.dialtimer.dial.DialState
+import io.github.dongchyeon.dialtimer.layout.Placement
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin

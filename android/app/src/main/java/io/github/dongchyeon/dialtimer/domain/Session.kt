@@ -1,4 +1,4 @@
-package app.fliptimer.domain
+package io.github.dongchyeon.dialtimer.domain
 
 enum class SessionKind { FOCUS, SHORT, LONG }
 

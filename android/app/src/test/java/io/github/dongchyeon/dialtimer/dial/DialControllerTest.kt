@@ -1,6 +1,6 @@
-package app.fliptimer.dial
+package io.github.dongchyeon.dialtimer.dial
 
-import app.fliptimer.domain.Session
+import io.github.dongchyeon.dialtimer.domain.Session
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

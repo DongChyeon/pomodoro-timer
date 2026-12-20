@@ -1,14 +1,14 @@
-package app.fliptimer.platform
+package io.github.dongchyeon.dialtimer.platform
 
 import android.content.Context
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.view.Choreographer
-import app.fliptimer.dial.DialHaptics
-import app.fliptimer.dial.Ticker
-import app.fliptimer.settings.HapticSettings
-import app.fliptimer.settings.HapticType
+import io.github.dongchyeon.dialtimer.dial.DialHaptics
+import io.github.dongchyeon.dialtimer.dial.Ticker
+import io.github.dongchyeon.dialtimer.settings.HapticSettings
+import io.github.dongchyeon.dialtimer.settings.HapticType
 
 /**
  * Detent "tick" as crisp as the hardware allows: a haptic primitive (short OEM-tuned waveform) at the
